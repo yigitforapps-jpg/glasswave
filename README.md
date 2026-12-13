@@ -9,6 +9,7 @@
     <img src="https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?style=for-the-badge&logo=windows" alt="Windows" />
     <img src="https://img.shields.io/badge/Audio-WASAPI%20Loopback-5eead4?style=for-the-badge" alt="WASAPI" />
     <img src="https://img.shields.io/badge/UI-Liquid%20Glass-a78bfa?style=for-the-badge" alt="Liquid Glass" />
+    <a href="https://buymeacoffee.com/yegwt"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-yegwt-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me a Coffee" /></a>
   </p>
 </div>
 
@@ -97,6 +98,16 @@ cargo test
    - HDMI TV sesi doğal olarak ~30–80 ms geç gelir. TV'yi `0 ms` bırakıp daha erken çalan hoparlörlerin **Gecikme Senkronu** sürgüsünü yavaşça artırarak sesleri tek noktada birleştirin.
 3. 🛡️ **Çatlama Önleyici:**
    - Yüksek **Bass Gücü (`+10..+15 dB`)** kullanırken **Akıllı Limiter** anahtarını açık tutun.
+
+---
+
+## ☕ Destek Ol / Support
+
+Projeyi beğendiysen ve geliştirmeye destek olmak istersen bir kahve ısmarlayabilirsin:
+
+<a href="https://buymeacoffee.com/yegwt">
+  <img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Destek%20Ol-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me a Coffee" />
+</a>
 
 ---
 
