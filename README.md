@@ -1,6 +1,6 @@
 <div align="center">
   <img src="assets/glasswave_logo.png" alt="GlassWave Logo" width="136" height="136" />
-  <h1>🌊 GlassWave v0.2.0</h1>
+  <h1>🌊 GlassWave v0.2.1</h1>
   <p><strong>Windows İçin %100 Saf Rust Çoklu Ses Çıkışı &amp; Yankısız Bass/EQ Stüdyosu</strong></p>
   <p><em>Pure Rust Native Win32/Direct2D UI • Real-Time Rust DSP • Echo-Free Default Device Isolation</em></p>
 

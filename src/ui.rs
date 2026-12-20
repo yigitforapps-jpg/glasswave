@@ -3,7 +3,6 @@ use crate::config::{AppConfig, PRESETS, SourceMode, TestSignalKind};
 use std::collections::HashMap;
 use std::f32::consts::PI;
 use std::mem::size_of;
-use std::process::Command;
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, RECT, WPARAM};
 use windows::Win32::Graphics::Direct2D::Common::*;
 use windows::Win32::Graphics::Direct2D::*;
@@ -13,6 +12,7 @@ use windows::Win32::Graphics::Gdi::*;
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::UI::HiDpi::*;
 use windows::Win32::UI::Input::KeyboardAndMouse::{ReleaseCapture, SetCapture};
+use windows::Win32::UI::Shell::ShellExecuteW;
 use windows::Win32::UI::WindowsAndMessaging::*;
 use windows::core::{HSTRING, PCWSTR, w};
 
@@ -271,7 +271,16 @@ impl AppUi {
             HitAction::WinClose => unsafe { let _ = PostMessageW(self.hwnd, WM_CLOSE, WPARAM(0), LPARAM(0)); },
             HitAction::TogglePower => { self.config.routing_active = !self.config.routing_active; self.push_config(true); }
             HitAction::RefreshDevices => self.refresh_devices(),
-            HitAction::OpenSoundSettings => { let _ = Command::new("cmd").args(["/C", "start", "ms-settings:sound"]).spawn(); }
+            HitAction::OpenSoundSettings => unsafe {
+                let _ = ShellExecuteW(
+                    self.hwnd,
+                    w!("open"),
+                    w!("ms-settings:sound"),
+                    PCWSTR::null(),
+                    PCWSTR::null(),
+                    SW_SHOWNORMAL,
+                );
+            },
             HitAction::SelectAllOutputs => {
                 let phys: Vec<String> = self.render_devs.iter().filter(|d| !d.is_virtual).map(|d| d.id.clone()).collect();
                 let all_on = !phys.is_empty() && phys.iter().all(|id| self.config.outputs.get(id).map(|c| c.enabled).unwrap_or(false));
